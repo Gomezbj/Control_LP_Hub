@@ -1,13 +1,12 @@
 # Control de personal · Fase Beta
 
-Plataforma web modular para la gestión, distinción y seguimiento de colaboradores por departamento, turnos y modalidad de trabajo, conectada directamente a **Google Sheets** mediante **Google Apps Script**
-![Vista previa google sheets](.https://docs.google.com/spreadsheets/d/1tnbbf0-uupDUrbZvf2bLxIMlhWc1OVLs9BMJepcTjjk/edit?gid=1365007486#gid=1365007486).
+Plataforma web modular para la gestión, distinción y seguimiento de colaboradores por departamento, turnos y modalidad de trabajo, conectada directamente a **Google Sheets** mediante **Google Apps Script** — [Ver hoja de cálculo](https://docs.google.com/spreadsheets/d/1tnbbf0-uupDUrbZvf2bLxIMlhWc1OVLs9BMJepcTjjk/edit?gid=1365007486#gid=1365007486).
 
 ---
 
 ## Vista Previa
 
-![Vista previa de Control de personal](./captura.png)
+![Vista previa de Control de personal](./Captura.png)
 
 ---
 
