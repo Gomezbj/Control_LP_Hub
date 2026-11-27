@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Control de personal - Plataforma de gestión y directorio de colaboradores por departamento." />
+  <title>Control de personal · Fase Beta</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-hub-view">
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="icon-btn mobile-only topbar-non-hub" id="btnMobileMenu" aria-label="Abrir menú lateral">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <a href="#hub" class="brand" id="brandHomeLink">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Control de personal</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="topbar-search topbar-non-hub">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="search"
+        id="globalSearchInput"
+        class="global-search-input"
+        placeholder="Buscar por ID, nombre, departamento o modalidad..."
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-secondary btn-sm topbar-non-hub" id="btnOpenHub" title="Ir a ventana transversal">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span class="hide-sm">Ventana transversal</span>
+      </button>
+
+      <button type="button" class="icon-btn" id="btnConfigApi" title="Configurar Google Sheets" aria-label="Configurar Google Sheets">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="theme-toggle-btn" id="btnThemeToggle" aria-label="Cambiar tema claro u oscuro" title="Cambiar modo Claro / Oscuro">
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span class="hide-sm" id="themeToggleLabel">Oscuro</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- Contenedor Principal -->
+  <div class="app-shell">
+    <!-- Barra Lateral -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+      <div class="sidebar-section">
+        <p class="sidebar-label">OPERACIÓN Y TALENTO</p>
+        <nav class="sidebar-nav">
+          <button type="button" class="nav-item" data-view="hub">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+            <span>Ventana Transversal</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="directory">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Directorio de Personal</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="shifts">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Turnos y Horarios</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="reports">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Reportes y KPIs</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-section" id="sidebarDeptSection">
+        <p class="sidebar-label">LISTADO POR DEPARTAMENTO</p>
+        <nav class="sidebar-nav" id="sidebarDeptNav">
+          <button type="button" class="nav-dept-item" data-dept-nav="ALL">
+            <span>Todos</span>
+            <span class="nav-count" id="navCountALL">0</span>
+          </button>
+          <button type="button" class="nav-dept-item" data-dept-nav="Operations">
+            <span>Operations</span>
+            <span class="nav-count" id="navCountOperations">0</span>
+          </button>
+          <button type="button" class="nav-dept-item" data-dept-nav="HR">
+            <span>HR</span>
+            <span class="nav-count" id="navCountHR">0</span>
+          </button>
+          <button type="button" class="nav-dept-item" data-dept-nav="Marketing">
+            <span>Marketing</span>
+            <span class="nav-count" id="navCountMarketing">0</span>
+          </button>
+          <button type="button" class="nav-dept-item" data-dept-nav="IT">
+            <span>IT</span>
+            <span class="nav-count" id="navCountIT">0</span>
+          </button>
+          <button type="button" class="nav-dept-item" data-dept-nav="Finance">
+            <span>Finance</span>
+            <span class="nav-count" id="navCountFinance">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="beta-box">
+          <div class="beta-box-title" id="sidebarScopeTitle">Vista Administrativa</div>
+          <p class="beta-box-desc" id="sidebarScopeDesc">Actualización automática por cada cambio conectado con Google Sheets.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área de Contenido -->
+    <main class="main-content">
+
+      <!-- VISTA 1: VENTANA TRANSVERSAL (HUB) -->
+      <section class="view-section" id="viewHub" aria-labelledby="hubHeading">
+        <div class="hub-portal-shell">
+          <div class="hub-hero">
+            <span class="hub-eyebrow-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              CONTROL DE PERSONAL — ACCESO TRANSVERSAL
+            </span>
+            <h1 class="hub-hero-title" id="hubHeading">Centro de Gestión de Personal</h1>
+            <p class="hub-hero-subtitle">Supervisa la distribución general de la plantilla desde la vista administrativa o accede directamente al listado operativo de cada departamento.</p>
+          </div>
+
+          <!-- Vista Admin dentro del Hub: Distribución + Total Lista de Personal -->
+          <div id="hubAdminSection" class="hub-admin-section"></div>
+
+          <!-- Vistas dedicadas por departamento -->
+          <div class="hub-section-heading">
+            <h2>Vistas por Departamento</h2>
+            <p>Cada tarjeta abre una vista enfocada con los colaboradores, turnos y métricas propias del área.</p>
+          </div>
+          <div class="hub-grid" id="hubDepartmentsGrid"></div>
+        </div>
+      </section>
+
+      <!-- VISTA 2: DIRECTORIO DE PERSONAL -->
+      <section class="view-section hidden" id="viewDirectory" aria-labelledby="dirHeading">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow-row">
+              <span class="eyebrow-tag" id="dirScopeTag">VISTA ADMINISTRATIVA GENERAL</span>
+              <span class="eyebrow-sep">·</span>
+              <span class="eyebrow-meta" id="activeDeptBanner">Todos los departamentos</span>
+            </div>
+            <h1 class="page-title" id="dirHeading">Directorio de Personal</h1>
+            <p class="page-subtitle" id="dirSubtitle">Control de colaboradores, horas trabajadas, turnos, fechas de ingreso y modalidad de trabajo.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-secondary" id="btnBackToHub">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              Cambiar vista
+            </button>
+            <button type="button" class="btn btn-primary" id="btnNewEmployee">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Nuevo Registro
+            </button>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid" id="kpiGrid">
+          <button type="button" class="kpi-card" data-kpi-filter="ALL">
+            <div class="kpi-top">
+              <span class="kpi-label">TOTAL PERSONAL</span>
+              <span class="kpi-icon kpi-icon-primary" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="kpiTotal">0</span>
+              <span class="kpi-pct" id="kpiAvgHours">0h prom.</span>
+            </div>
+            <div class="kpi-footer">
+              <span class="kpi-pill kpi-pill-primary" id="kpiTotalMeta">Plantilla completa</span>
+              <span class="kpi-sub" id="kpiOvertimeSum">0h extra</span>
+            </div>
+          </button>
+
+          <button type="button" class="kpi-card" data-kpi-filter="Office">
+            <div class="kpi-top">
+              <span class="kpi-label">OFFICE</span>
+              <span class="kpi-icon kpi-icon-tertiary" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                  <line x1="9" y1="22" x2="9" y2="12"></line>
+                  <line x1="15" y1="22" x2="15" y2="12"></line>
+                  <line x1="9" y1="6" x2="9" y2="6.01"></line>
+                  <line x1="15" y1="6" x2="15" y2="6.01"></line>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="kpiOffice">0</span>
+              <span class="kpi-pct" id="kpiOfficePct">0% del total</span>
+            </div>
+            <div class="kpi-progress-track">
+              <div class="kpi-progress-fill kpi-fill-tertiary" id="kpiOfficeBar" style="width: 0%;"></div>
+            </div>
+          </button>
+
+          <button type="button" class="kpi-card" data-kpi-filter="Hybrid">
+            <div class="kpi-top">
+              <span class="kpi-label">HYBRID</span>
+              <span class="kpi-icon kpi-icon-primary" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="kpiHybrid">0</span>
+              <span class="kpi-pct" id="kpiHybridPct">0% del total</span>
+            </div>
+            <div class="kpi-progress-track">
+              <div class="kpi-progress-fill kpi-fill-primary" id="kpiHybridBar" style="width: 0%;"></div>
+            </div>
+          </button>
+
+          <button type="button" class="kpi-card" data-kpi-filter="Remote">
+            <div class="kpi-top">
+              <span class="kpi-label">REMOTE</span>
+              <span class="kpi-icon kpi-icon-neutral" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="kpiRemote">0</span>
+              <span class="kpi-pct" id="kpiRemotePct">0% del total</span>
+            </div>
+            <div class="kpi-progress-track">
+              <div class="kpi-progress-fill kpi-fill-neutral" id="kpiRemoteBar" style="width: 0%;"></div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Panel de Controles y Filtros -->
+        <div class="controls-panel">
+          <div class="controls-top-row">
+            <div class="input-with-icon dir-search-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="dirSearchInput"
+                class="control-input"
+                placeholder="Buscar por nombre o ID de empleado..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="filters-row">
+              <select id="filterLocation" class="control-select" aria-label="Filtrar por modalidad">
+                <option value="ALL">Todas las modalidades</option>
+                <option value="Office">Office</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="Remote">Remote</option>
+              </select>
+
+              <select id="filterShift" class="control-select" aria-label="Filtrar por turno">
+                <option value="ALL">Todos los turnos (1, 2, 3)</option>
+                <option value="1">Turno 1 (07:00 - 15:30)</option>
+                <option value="2">Turno 2 (15:00 - 23:30)</option>
+                <option value="3">Turno 3 (23:00 - 07:00)</option>
+              </select>
+
+              <select id="filterDistinction" class="control-select" aria-label="Filtrar por distinción de jornada">
+                <option value="ALL">Distinción: Todos</option>
+                <option value="OVERTIME_HIGH">Horas extra altas (+12h)</option>
+                <option value="OVERTIME_ANY">Con horas extra (&gt;0h)</option>
+                <option value="FULL_HOURS">Jornada completa (40h)</option>
+                <option value="REDUCED_HOURS">Jornada reducida (&lt;32h)</option>
+              </select>
+
+              <select id="sortBy" class="control-select" aria-label="Ordenar registros">
+                <option value="id-asc">Orden: ID Empleado (A-Z)</option>
+                <option value="name-asc">Orden: Nombre (A-Z)</option>
+                <option value="hours-desc">Orden: Mayor horas trabajadas</option>
+                <option value="overtime-desc">Orden: Mayor horas extra</option>
+                <option value="hire-desc">Orden: Ingreso más reciente</option>
+                <option value="hire-asc">Orden: Mayor antigüedad</option>
+              </select>
+
+              <button type="button" class="btn btn-outlined btn-sm" id="btnClearFilters" title="Limpiar todos los filtros">
+                Limpiar
+              </button>
+
+              <div class="view-switcher" role="group" aria-label="Modo de visualización">
+                <button type="button" class="view-switch-btn active" id="btnViewTable">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="8" y1="6" x2="21" y2="6"></line>
+                    <line x1="8" y1="12" x2="21" y2="12"></line>
+                    <line x1="8" y1="18" x2="21" y2="18"></line>
+                    <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                    <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                    <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                  </svg>
+                  Tabla
+                </button>
+                <button type="button" class="view-switch-btn" id="btnViewCards">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                  </svg>
+                  Tarjetas
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dept-pills-bar" id="deptPillsBar" role="tablist" aria-label="Filtro por departamento">
+            <button type="button" class="dept-pill active" data-dept="ALL">Todos <span class="pill-count" id="pillCountALL">0</span></button>
+            <button type="button" class="dept-pill" data-dept="Operations">Operations <span class="pill-count" id="pillCountOperations">0</span></button>
+            <button type="button" class="dept-pill" data-dept="HR">HR <span class="pill-count" id="pillCountHR">0</span></button>
+            <button type="button" class="dept-pill" data-dept="Marketing">Marketing <span class="pill-count" id="pillCountMarketing">0</span></button>
+            <button type="button" class="dept-pill" data-dept="IT">IT <span class="pill-count" id="pillCountIT">0</span></button>
+            <button type="button" class="dept-pill" data-dept="Finance">Finance <span class="pill-count" id="pillCountFinance">0</span></button>
+          </div>
+        </div>
+
+        <!-- Vista Tabla -->
+        <div class="table-card" id="tableViewContainer">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID Empleado</th>
+                  <th>Colaborador</th>
+                  <th>Departamento</th>
+                  <th>Horas trabajadas</th>
+                  <th>Turno</th>
+                  <th>Fecha de ingreso</th>
+                  <th>Horas extra</th>
+                  <th>Modalidad</th>
+                  <th class="text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state hidden" id="emptyState">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <h3>Sin resultados coincidentes</h3>
+            <p>Prueba ajustando los filtros activos o limpia la búsqueda para ver los registros del departamento.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnEmptyReset">Restablecer filtros</button>
+          </div>
+
+          <div class="pagination-bar" id="paginationBar">
+            <div class="pagination-info" id="paginationInfo">Mostrando 0 de 0 registros</div>
+            <div class="pagination-controls">
+              <label class="rows-label" for="pageSizeSelect">Filas:</label>
+              <select id="pageSizeSelect" class="control-select control-select-sm">
+                <option value="15" selected>15</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+              <button type="button" class="btn btn-outlined btn-sm" id="btnPrevPage">Anterior</button>
+              <span class="page-indicator" id="pageIndicator">1 / 1</span>
+              <button type="button" class="btn btn-outlined btn-sm" id="btnNextPage">Siguiente</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vista Tarjetas -->
+        <div class="cards-grid hidden" id="cardsViewContainer"></div>
+      </section>
+
+      <!-- VISTA 3: TURNOS Y HORARIOS -->
+      <section class="view-section hidden" id="viewShifts" aria-labelledby="shiftsHeading">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow-row">
+              <span class="eyebrow-tag">DISTRIBUCIÓN OPERATIVA</span>
+              <span class="eyebrow-sep">·</span>
+              <span class="eyebrow-meta" id="shiftsScopeMeta">Turnos 1, 2 y 3</span>
+            </div>
+            <h1 class="page-title" id="shiftsHeading">Turnos y Horarios</h1>
+            <p class="page-subtitle">Resumen de cobertura por jornada y acceso directo al listado filtrado por turno.</p>
+          </div>
+        </div>
+        <div class="shifts-grid" id="shiftsGrid"></div>
+      </section>
+
+      <!-- VISTA 4: REPORTES Y KPIS -->
+      <section class="view-section hidden" id="viewReports" aria-labelledby="reportsHeading">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow-row">
+              <span class="eyebrow-tag">ANALÍTICA DE PLANTILLA</span>
+              <span class="eyebrow-sep">·</span>
+              <span class="eyebrow-meta" id="reportsScopeMeta">Métricas consolidadas</span>
+            </div>
+            <h1 class="page-title" id="reportsHeading">Reportes y KPIs</h1>
+            <p class="page-subtitle">Distribución por departamento, modalidad de trabajo y registros con mayor carga de horas extra.</p>
+          </div>
+        </div>
+        <div class="reports-grid" id="reportsContainer"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: ALTA / EDICIÓN DE REGISTRO -->
+  <div class="modal-overlay hidden" id="modalEmployeeForm" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="formModalTitle">Nuevo Registro de Personal</h2>
+          <p class="modal-subtitle" id="formModalSubtitle">Los cambios se actualizan automáticamente en la hoja de Google Sheets.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="modalEmployeeForm" aria-label="Cerrar ventana">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="employeeForm" class="modal-body" novalidate>
+        <input type="hidden" id="fieldOriginalId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fieldEmployeeId">ID Empleado</label>
+            <input type="text" id="fieldEmployeeId" class="form-input" placeholder="EMP9999" required maxlength="16" />
+          </div>
+
+          <div class="form-group">
+            <label for="fieldDepartment">Departamento</label>
+            <select id="fieldDepartment" class="form-input" required>
+              <option value="Operations">Operations</option>
+              <option value="HR">HR</option>
+              <option value="Marketing">Marketing</option>
+              <option value="IT">IT</option>
+              <option value="Finance">Finance</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="fieldFirstName">Nombre</label>
+            <input type="text" id="fieldFirstName" class="form-input" required maxlength="60" />
+          </div>
+
+          <div class="form-group">
+            <label for="fieldMiddleName">Segundo nombre</label>
+            <input type="text" id="fieldMiddleName" class="form-input" maxlength="20" />
+          </div>
+
+          <div class="form-group">
+            <label for="fieldLastName">Apellido</label>
+            <input type="text" id="fieldLastName" class="form-input" required maxlength="60" />
+          </div>
+
+          <div class="form-group">
+            <label for="fieldLocation">Modalidad</label>
+            <select id="fieldLocation" class="form-input" required>
+              <option value="Office">Office</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="Remote">Remote</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="fieldShift">Turno</label>
+            <select id="fieldShift" class="form-input" required>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="fieldHireDate">Fecha de ingreso</label>
+            <input type="text" id="fieldHireDate" class="form-input" inputmode="numeric" placeholder="24/07/2006" required maxlength="10" />
+          </div>
+
+          <div class="form-group">
+            <label for="fieldHours">Horas trabajadas</label>
+            <input type="number" id="fieldHours" class="form-input" min="0" max="80" step="1" required />
+          </div>
+
+          <div class="form-group">
+            <label for="fieldOvertime">Horas extra</label>
+            <input type="number" id="fieldOvertime" class="form-input" min="0" max="60" step="1" required />
+          </div>
+        </div>
+
+        <p class="form-error hidden" id="formErrorMsg" role="alert"></p>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outlined" data-close-modal="modalEmployeeForm">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveEmployee">Guardar Registro</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EXPEDIENTE 360° -->
+  <div class="modal-overlay hidden" id="modalEmployeeDetail" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-card modal-card-md">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="detailModalTitle">Ficha del Colaborador</h2>
+          <p class="modal-subtitle" id="detailModalSubtitle">Información consolidada del registro</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="modalEmployeeDetail" aria-label="Cerrar ficha">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outlined" data-close-modal="modalEmployeeDetail">Cerrar</button>
+        <button type="button" class="btn btn-primary" id="btnDetailEdit">Editar Ficha</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIGURACIÓN GOOGLE SHEETS -->
+  <div class="modal-overlay hidden" id="modalSheetsConfig" role="dialog" aria-modal="true" aria-labelledby="configModalTitle">
+    <div class="modal-card modal-card-md">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="configModalTitle">Conexión con Google Sheets</h2>
+          <p class="modal-subtitle">Enlaza tu Web App de Google Apps Script (Opción A) para actualización automatizada.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="modalSheetsConfig" aria-label="Cerrar configuración">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="sheetsConfigForm" class="modal-body">
+        <div class="form-group">
+          <label for="inputScriptUrl">URL del Web App (Google Apps Script)</label>
+          <input
+            type="url"
+            id="inputScriptUrl"
+            class="form-input"
+            placeholder="https://script.google.com/macros/s/.../exec"
+          />
+        </div>
+        <div class="config-note">
+          <strong>Actualización automática:</strong> Al guardar la URL de tu Web App desplegado con <code>Code.gs</code>, la plataforma sincroniza automáticamente al cargar, cada 30 segundos y después de cada alta, edición o eliminación. Si este campo está vacío, opera con el respaldo de prueba local.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btnResetDemoData">Restaurar datos de prueba</button>
+          <button type="button" class="btn btn-outlined" data-close-modal="modalSheetsConfig">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar y Conectar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRMAR ELIMINACIÓN -->
+  <div class="modal-overlay hidden" id="modalConfirmDelete" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="deleteModalTitle">Eliminar registro</h2>
+        <button type="button" class="icon-btn" data-close-modal="modalConfirmDelete" aria-label="Cancelar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="delete-confirm-text" id="deleteConfirmText">¿Seguro que deseas eliminar este registro?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outlined" data-close-modal="modalConfirmDelete">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmDeleteAction">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificaciones -->
+  <div class="toast-container" id="toastContainer" role="status"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
